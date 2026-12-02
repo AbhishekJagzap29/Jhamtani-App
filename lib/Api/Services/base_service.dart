@@ -128,6 +128,9 @@ static String multiobservationsubmit = "$baseUrl/flat/observation/multi-return-t
   static String getHQIFlatOffline = "$baseUrl/get/hqi/flats/offline";
 
   static String downloadPdfForHqiFlat = "$baseUrl/get/flat/hqi/pdf";
+//////// 23rd nov 
+  static String dashboardhomeinsptotalcount = "$baseUrl/get/hqi/state/count";
+
 
    /// generate nc by app
   static String ncGetProject = '$baseUrl/api/project/info';
@@ -149,6 +152,9 @@ static String multiobservationsubmit = "$baseUrl/flat/observation/multi-return-t
 
 //// nc routing through notifcation
   static String ncRoutingThroughNotification = '$baseUrl/api/nc/fetch';
+  static String hqiSnagAnalysis = '$baseUrl/get/hqi/snag/analysis';
+
+   //static String hqiTowerSnaggingProgress = '$baseUrl/get/hqi/tower/snagging/progress';
 
 
 

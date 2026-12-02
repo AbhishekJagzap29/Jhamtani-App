@@ -12,6 +12,9 @@ import 'package:jhamtani_app/Api/ResponseModel/GenerateNcResponseModel/generate_
 import 'package:jhamtani_app/Api/ResponseModel/GenerateNcResponseModel/generate_nc_project_responsible_model.dart';
 import 'package:jhamtani_app/Api/ResponseModel/GenerateNcResponseModel/generate_nc_tower_res_model.dart';
 import 'package:jhamtani_app/Api/ResponseModel/GenerateNcResponseModel/nc_routing_through_notification_res_model.dart';
+import 'package:jhamtani_app/Api/ResponseModel/HomeInspection/hqi_snag_analysis_res_model.dart';
+import 'package:jhamtani_app/Api/ResponseModel/HomeInspection/hqi_state_count_res_model.dart';
+import 'package:jhamtani_app/Api/ResponseModel/HomeInspection/hqi_tower_snagging_progress_res_model.dart';
 import 'package:jhamtani_app/Api/ResponseModel/HomeInspection/impact_type_res_model.dart';
 import 'package:jhamtani_app/Api/ResponseModel/HomeInspection/submit_multiple_observation_res_model.dart';
 import 'package:flutter/material.dart';
@@ -1555,4 +1558,101 @@ class ProjectRepo {
     print("Parsed Model: ${model.toJson()}");
     return model;
   }
+
+
+
+
+
+Future<dynamic> dashboardhomeinsptotalcountRepo({
+  Map<String, dynamic>? body,
+}) async {
+  var response = await APIService().getResponse(
+    url: ApiRouts.dashboardhomeinsptotalcount,
+    apiType: APIType.aPost,
+    body: body,
+    header: header1,
+  );
+
+  log('getHqiStateCountResponseModel --- response>> $response');
+
+  HqiStateCountResponse hqiStateCountResponse =
+      HqiStateCountResponse.fromJson(response);
+
+  log('getHqiStateCountResponseModel --- response>> $response');
+
+  return hqiStateCountResponse;
+}
+
+
+Future<dynamic> getHqiSnagAnalysisRepo({
+  Map<String, dynamic>? body,
+}) async {
+  try {
+    var response = await APIService().getResponse(
+      url: ApiRouts.hqiSnagAnalysis,
+      apiType: APIType.aPost,
+      body: body,
+      header: header1,
+    );
+
+    log("getHqiSnagAnalysis Response: $response");
+
+    HqiSnagAnalysisResponse model =
+        HqiSnagAnalysisResponse.fromJson(response);
+
+    log("getHqiSnagAnalysis Model: ${model.totalSnags}");
+
+    return model;
+  } catch (e) {
+    log("getHqiSnagAnalysis Error: $e");
+    rethrow;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Future<dynamic> hqiTowerSnaggingProgressRepo({
+//   Map<String, dynamic>? body,
+// }) async {
+//   var response = await APIService().getResponse(
+//     url: ApiRouts.hqiTowerSnaggingProgress,
+//     apiType: APIType.aPost,
+//     body: body,
+//     header: header1,
+//   );
+
+//   log('hqiTowerSnaggingProgressResponseModel --- response>> $response');
+
+//   HqiTowerSnaggingProgressResponse
+//       hqiTowerSnaggingProgressResponse =
+//       HqiTowerSnaggingProgressResponse.fromJson(response);
+
+//   log('hqiTowerSnaggingProgressResponseModel --- response>> $response');
+
+//   return hqiTowerSnaggingProgressResponse;
+//}
+
+
+
+
+
+
 }

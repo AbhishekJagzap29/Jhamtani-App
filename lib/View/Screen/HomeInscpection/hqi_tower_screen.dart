@@ -10,6 +10,7 @@ import 'package:jhamtani_app/View/Constant/responsive.dart';
 import 'package:jhamtani_app/View/Constant/shared_prefs.dart';
 import 'package:jhamtani_app/View/Screen/FlatFloorActivityScreen/pdf_view_controller.dart';
 import 'package:jhamtani_app/View/Screen/HomeInscpection/hqi_flat_list_controller.dart';
+import 'package:jhamtani_app/View/Screen/HomeInscpection/hqi_snag_analysis_screen.dart';
 import 'package:jhamtani_app/View/Screen/HomeInscpection/hqi_tower_controller.dart';
 import 'package:jhamtani_app/View/Utils/app_layout.dart';
 import 'package:jhamtani_app/View/Utils/app_routes.dart';
@@ -31,8 +32,8 @@ class _HQITowerDetailsScreenState extends State<HQITowerDetailsScreen> {
   DownloadPdfController downloadPdfController = Get.put(DownloadPdfController());
   final HQIFlatListController hqiFlatListController = Get.put(HQIFlatListController());
 
-  String? towerId;
-  String? projectId;
+  int? towerId;
+  int? projectId;
   String? towerName;
 
   HQITower? selectedTower;
@@ -41,14 +42,18 @@ class _HQITowerDetailsScreenState extends State<HQITowerDetailsScreen> {
   void initState() {
     super.initState();
     final args = Get.arguments;
-    towerId = args['towerId']?.toString();
-    projectId = args['projectId']?.toString();
-    towerName = args['towerName']?.toString();
+  //  towerId = args['towerId']?.toString();
+    // projectId = args['projectId']?.toString();
+   towerName = args['towerName']?.toString();
+     towerId = int.tryParse(args['towerId']?.toString() ?? '');
+  projectId = int.tryParse(args['projectId']?.toString() ?? '');
 
     if (towerId != null && projectId != null) {
       hqitowerController.getHQIFlatListController(
-        towerId: towerId!,
-        projectId: projectId!,
+          towerId: towerId.toString(),
+      projectId: projectId.toString(),
+        // towerId: towerId!,
+        // projectId: projectId!,
       );
     }
   }
@@ -65,7 +70,24 @@ class _HQITowerDetailsScreenState extends State<HQITowerDetailsScreen> {
         backgroundColor: backGroundColor,
         appBar: AppBarWidget(
           backGroundColor: const Color(0xFF3498DB),
-          title: AppString.towerDetails.boldRobotoTextStyle(fontSize: 0, fontColor: Colors.white),
+          title: AppString.towerDetails.boldRobotoTextStyle(fontSize: 20, fontColor: Colors.white),
+          //  action: [
+          //   IconButton(
+          //     tooltip: 'HQI Dashboard',
+          //     onPressed: () {
+          //       Get.to(() => HqiStateCountScreen(
+          //             projectId: projectId!,
+          //             towerId: towerId!,
+          //             towerName: towerName!,
+          //           ));
+          //     },
+          //     icon: const Icon(
+          //       Icons.dashboard_rounded,
+          //       color: Colors.white,
+          //       size: 25,
+          //     ),
+          //   ),
+          // ],
         ),
         body: SafeArea(
           child: GetBuilder<HQITowerController>(
@@ -256,21 +278,36 @@ class _HQITowerDetailsScreenState extends State<HQITowerDetailsScreen> {
                               onTap: () {
                                 final flatData = controller.searchHQIFlatList[index];
 
+                                // Get.toNamed(
+                                //   Routes.siteVisitListViewScreen,
+                                //   arguments: {
+                                //     'flat_name': flatData.name,
+                                //     'tower_name': towerName ?? "",
+                                //     'progress': flatData.flatHQIProgressPercentage?.toString() ?? "0",
+                                //     'count': count,
+                                //     'project_id': projectId,
+                                //     'tower_id': towerId,
+                                //     'flat_id': flatData.id.toString(),
+                                //     'data': flatData,
+                                //     'searchHQIFlatList': controller.searchHQIFlatList,
+                                //     "offline": false,
+                                //   },
+                                // );
                                 Get.toNamed(
-                                  Routes.siteVisitListViewScreen,
-                                  arguments: {
-                                    'flat_name': flatData.name,
-                                    'tower_name': towerName ?? "",
-                                    'progress': flatData.flatHQIProgressPercentage?.toString() ?? "0",
-                                    'count': count,
-                                    'project_id': projectId,
-                                    'tower_id': towerId,
-                                    'flat_id': flatData.id.toString(),
-                                    'data': flatData,
-                                    'searchHQIFlatList': controller.searchHQIFlatList,
-                                    "offline": false,
-                                  },
-                                );
+  Routes.siteVisitListViewScreen,
+  arguments: {
+    'flat_name': flatData.name?.toString() ?? "",
+    'tower_name': towerName ?? "",
+    'progress': flatData.flatHQIProgressPercentage?.toString() ?? "0",
+    'count': count,
+    'project_id': projectId?.toString() ?? "0",
+    'tower_id': towerId?.toString() ?? "0",
+    'flat_id': flatData.id?.toString() ?? "0",
+    'data': flatData,
+    'searchHQIFlatList': controller.searchHQIFlatList,
+    'offline': false,
+  },
+);
                               },
                               child: Container(
                                 decoration: BoxDecoration(
@@ -453,6 +490,37 @@ class _HQITowerDetailsScreenState extends State<HQITowerDetailsScreen> {
                                               ],
                                             ),
                                           ),
+
+
+
+
+PopupMenuItem(
+  value: 4,
+  onTap: () async {
+    await Future.delayed(const Duration(milliseconds: 200));
+final flatData = controller.searchHQIFlatList[index];
+final int flatId = flatData.id ?? 0;
+
+    if (flatId == 0) {
+      errorSnackBar("Error!", "Flat ID is missing");
+      return;
+    }
+
+    Get.to(
+      () => HqiSnagAnalysisScreen(
+        flatId: flatId,
+      ),
+    );
+  },
+  child: Row(
+    children: [
+      const Icon(Icons.analytics_outlined, color: appColor),
+      (w * 0.02).addWSpace(),
+      const Text("HQI Snag Analysis"),
+    ],
+  ),
+),
+
                                           PopupMenuItem(
                                             value: 3,
                                             child: Row(

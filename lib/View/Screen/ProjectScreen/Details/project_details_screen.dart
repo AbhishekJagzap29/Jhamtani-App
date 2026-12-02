@@ -361,6 +361,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:jhamtani_app/View/Screen/HomeInscpection/hqi_state_count_screen.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 import 'package:jhamtani_app/Api/Apis/api_response.dart';
 import 'package:jhamtani_app/View/Constant/app_assets.dart';
@@ -396,9 +397,68 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
       color: backGroundColor,
       child: Scaffold(
         backgroundColor: backGroundColor,
+
+///////////////////// if hqi dashboard needed on this page 
+
         floatingActionButton: cName == "Material Inspection"
-            ? const SizedBox()
-            : const CommonBackToHomeButton(),
+    ? const SizedBox()
+    : Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // HQI Dashboard Button
+         if (cName == "Home Inspection")
+if (cName == "Home Inspection")
+  GestureDetector(
+    onTap: () {
+      Get.to(
+        () => HqiStateCountScreen(
+          projectId: int.parse(
+            projectDetailsController.projectId.toString(),
+          ),
+          towerId: 0,
+          towerName: projectDetailsController.hqiChecklistName,
+        ),
+      );
+    },
+    child: Container(
+      height: h * 0.060,
+      width: w / 2.2,
+      alignment: Alignment.center,
+      decoration: const BoxDecoration(
+        borderRadius: BorderRadius.all(Radius.circular(35)),
+        color: Color(0xFF3498DB),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(
+            Icons.dashboard_rounded,
+            color: Colors.white,
+            size: 22,
+          ),
+          (w * 0.01).addWSpace(),
+          Text(
+            'HQI Dashboard',
+            style: const TextStyle(
+              fontSize: 16,
+              color: Colors.white,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
+      ),
+    ),
+  ),
+
+          const SizedBox(height: 12),
+
+          // Existing Back to Home Button
+          const CommonBackToHomeButton(),
+        ],
+      ),
+        // floatingActionButton: cName == "Material Inspection"
+        //     ? const SizedBox()
+        //     : const CommonBackToHomeButton(),
         body: SafeArea(
           child: GetBuilder<ProjectDetailsController>(
             builder: (controller) {
